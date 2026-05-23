@@ -11,7 +11,9 @@
     "_name": "HackerDeviceItem",
     "_parent": "5c99f98d86f7745c314214b3",
     "_type": "Node",
-    "_props": {},
+    "_props": {
+      "MaximumNumberOfUsage": 0
+    },
     "addToContainerFilters": false,
     "containers": []
   }
