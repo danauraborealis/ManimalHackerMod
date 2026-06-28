@@ -145,9 +145,6 @@ namespace Manimal.HackerMod.CustomEFTData
                 if (i < stackCount - 1)
                     yield return new UnityEngine.WaitForSeconds(StreamInterval);
             }
-
-            Plugin.LogSource?.LogInfo(
-                $"[HackerMod] ATM payout: streamed {spawned}/{stackCount} stacks of {rublesPerStack} from '{name}'.");
         }
 
         // StackObjectsCount is a public field on Item — earlier GetProperty

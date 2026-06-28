@@ -27,19 +27,8 @@ namespace Manimal.HackerMod.CustomEFTData
         public Animator PhoneAnimator { get; private set; }
         private AudioSource _tapAudioSource;
 
-        // diag — if Awake fires but vmethod_0 doesnt, the engines smethod_4 setup
-        // chain is throwing silently between AddComponent and vmethod_0
-        private void Awake()
-        {
-            Plugin.LogSource?.LogInfo(
-                $"[HackerMod] HackerDeviceController.Awake on '{gameObject.name}'");
-        }
-
         public override void vmethod_0(Player player, WeaponPrefab weaponPrefab)
         {
-            Plugin.LogSource?.LogInfo(
-                $"[HackerMod] HackerDeviceController.vmethod_0 — weaponPrefab={(weaponPrefab == null ? "<null>" : weaponPrefab.gameObject.name)}");
-
             try
             {
                 base.vmethod_0(player, weaponPrefab);
@@ -62,9 +51,6 @@ namespace Manimal.HackerMod.CustomEFTData
                         PhoneAnimator.Play("Spawn", HandsLayer, 0f);
                         PhoneAnimator.Update(0f);
                         PhoneAnimator.SetBool("Active", true);
-
-                        Plugin.LogSource?.LogInfo(
-                            $"[HackerMod] HackerDeviceController bound animator '{PhoneAnimator.gameObject.name}' (controller='{PhoneAnimator.runtimeAnimatorController?.name}')");
                     }
                     else
                     {
@@ -94,8 +80,6 @@ namespace Manimal.HackerMod.CustomEFTData
                 {
                     src.playOnAwake = false;
                     _tapAudioSource = src;
-                    Plugin.LogSource?.LogInfo(
-                        $"[HackerMod] Tap audio bound to prefab AudioSource on '{src.gameObject.name}' (clip='{src.clip.name}')");
                     return;
                 }
 
@@ -118,8 +102,6 @@ namespace Manimal.HackerMod.CustomEFTData
                 _tapAudioSource.playOnAwake   = false;
                 _tapAudioSource.spatialBlend  = 0f;   // 2D — phone is in the players hand
                 _tapAudioSource.volume        = 0.8f;
-                Plugin.LogSource?.LogInfo(
-                    $"[HackerMod] Tap audio: attached runtime AudioSource with clip '{clip.name}'");
             }
             catch (System.Exception ex)
             {

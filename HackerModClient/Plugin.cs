@@ -43,11 +43,8 @@ namespace Manimal.HackerMod
             new HandsControllerAnimationTypePatch().Enable();
             new UsableInterfaceDispatchPatch().Enable();
             new ExceptionLoggerPatch().Enable();
-            new CreatePrefabLoggerPatch().Enable();
             new AtmDiscoveryPatch().Enable();
             new HackableAtmActionPatch().Enable();
-
-            LogSource.LogInfo($"[{PluginName}] loaded v{ModVersion.Value}");
         }
     }
 }

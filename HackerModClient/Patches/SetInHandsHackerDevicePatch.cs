@@ -27,18 +27,8 @@ namespace Manimal.HackerMod.Patches
         {
             if (item == null) return true;
 
-            // diag — if this fires for our tpl but item is NOT HackerDeviceItem,
-            // the custom-parent registration didnt re-classify the inventory item
-            // and we need a fresh spawn to get the new class.
-            if (item.TemplateId.ToString() == HackerConstants.HackerDeviceTpl)
-            {
-                Plugin.LogSource?.LogInfo(
-                    $"[HackerMod] SetInHandsUsableItem with our tpl — item runtime type='{item.GetType().FullName}'");
-            }
-
             if (item is HackerDeviceItem)
             {
-                Plugin.LogSource?.LogInfo("[HackerMod] Routing to HackerDeviceController");
                 __instance.Proceed<HackerDeviceController>(item, callback, true);
                 return false;
             }

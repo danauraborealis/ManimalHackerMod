@@ -341,10 +341,6 @@ namespace Manimal.HackerMod.Minigame
             try { _prevHandsItem = player.HandsController?.Item; }
             catch { /* fall through to SetEmptyHands at the end */ }
 
-            var hcItem = player.HandsController?.Item;
-            Plugin.LogSource?.LogInfo(
-                $"[HackerMod] EquipPhone — deviceItem id={_deviceItem.Id} tpl={_deviceItem.TemplateId} | currentHandsItem={(hcItem == null ? "<null>" : hcItem.Id + " tpl=" + hcItem.TemplateId)} | sameRef={ReferenceEquals(hcItem, _deviceItem)} | handsControllerType={(player.HandsController?.GetType().FullName ?? "<null>")}");
-
             try
             {
                 try { player.StopBlindFire(); } catch { }
@@ -359,7 +355,6 @@ namespace Manimal.HackerMod.Minigame
                 // drop current controller (put-away anim only). post-drop callback
                 // runs our manual factory. mirrors Player.Process.Execute:
                 // Execute -> DropCurrentController -> callback -> DestroyController -> create.
-                Plugin.LogSource?.LogInfo("[HackerMod] DropCurrentController, then create");
                 player.DropCurrentController(
                     () => CreateAndSpawnHackerController(player),
                     fastDrop: false,
@@ -385,8 +380,6 @@ namespace Manimal.HackerMod.Minigame
                 {
                     if (player.HandsController != null)
                     {
-                        Plugin.LogSource?.LogInfo(
-                            $"[HackerMod] Post-drop: destroying old controller '{player.HandsController.GetType().Name}'");
                         player.DestroyController();
                     }
                 }
@@ -395,7 +388,6 @@ namespace Manimal.HackerMod.Minigame
                     Plugin.LogSource?.LogError($"[HackerMod] DestroyController: {ex.Message}");
                 }
 
-                Plugin.LogSource?.LogInfo("[HackerMod] Post-drop: creating HackerDeviceController");
                 var controller = Player.ItemHandsController.smethod_1<HackerDeviceController>(
                     player,
                     _deviceItem,
@@ -408,10 +400,7 @@ namespace Manimal.HackerMod.Minigame
                 }
 
                 Player.UsableItemController.smethod_8<HackerDeviceController>(controller, player);
-                player.SpawnController(controller, () =>
-                {
-                    Plugin.LogSource?.LogInfo("[HackerMod] SpawnController callback fired");
-                });
+                player.SpawnController(controller, () => { });
 
                 // pooled phone keeps last hacks mainTexture on its material instance —
                 // restore the prefab default before the renderer takes over
@@ -433,12 +422,7 @@ namespace Manimal.HackerMod.Minigame
             {
                 Plugin.LogSource?.LogWarning(
                     $"[HackerMod] HackerDeviceController load failed: {result.Error}");
-                return;
             }
-
-            var controller = GetController();
-            Plugin.LogSource?.LogInfo(
-                $"[HackerMod] OnControllerLoaded — HandsController type='{(_owner?.Player?.HandsController?.GetType().FullName ?? "<null>")}' is HackerDeviceController? {controller != null}");
         }
 
         private HackerDeviceController GetController()
@@ -948,8 +932,6 @@ namespace Manimal.HackerMod.Minigame
                     }
                 }
 
-                Plugin.LogSource?.LogInfo($"[HackerMod] hack {reason} (success={success})");
-
                 // Schedule the put-away — wait for the outro animation
                 // to play, then return the player to their previous
                 // weapon via the same SetEmptyHands +
@@ -1069,7 +1051,6 @@ namespace Manimal.HackerMod.Minigame
             {
                 if (player.HandsController is HackerDeviceController)
                 {
-                    Plugin.LogSource?.LogInfo("[HackerMod] RestoreHands: DestroyController + TrySetLastEquippedWeapon");
                     player.DestroyController();
                 }
 
@@ -1127,8 +1108,6 @@ namespace Manimal.HackerMod.Minigame
                 if (uvs[i].y > v1) v1 = uvs[i].y;
             }
             _screenUVRect = Rect.MinMaxRect(u0, v0, u1, v1);
-            Plugin.LogSource?.LogInfo(
-                $"[HackerMod] Screen UV rect: u({u0:F3}-{u1:F3}) v({v0:F3}-{v1:F3})");
         }
 
         // spins up the cosmetic phone-screen UI on the runner's GO so it gets

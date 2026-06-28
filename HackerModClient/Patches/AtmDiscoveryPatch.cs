@@ -50,8 +50,6 @@ namespace Manimal.HackerMod.Patches
 
                     attached++;
                 }
-                Plugin.LogSource?.LogInfo(
-                    $"[HackerMod] AtmDiscovery: found {atmRoots.Count} ATM root(s), attached {attached} HackableAtm component(s). InteractiveLayer={interactiveLayer}");
             }
             catch (System.Exception ex)
             {

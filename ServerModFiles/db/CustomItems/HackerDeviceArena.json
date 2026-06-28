@@ -38,11 +38,8 @@
     "fleaPriceRoubles": 50000,
     "handbookPriceRoubles": 50000,
     "addtoBots": false,
-    "addtoStaticLootContainers": true,
+    "addtoStaticLootContainers": false,
     "staticLootContainers": [
-      { "containerName": "LOOTCONTAINER_PC_BLOCK",  "probability": 4000 },
-      { "containerName": "LOOTCONTAINER_TOOLBOX",   "probability": 3000 },
-      { "containerName": "LOOTCONTAINER_DUFFLE_BAG","probability": 2000 }
     ],
     "addLooseLoot": false,
     "addLooseLootProbability": 0,

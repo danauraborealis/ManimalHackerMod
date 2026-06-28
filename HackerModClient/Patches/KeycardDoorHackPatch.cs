@@ -33,9 +33,6 @@ namespace Manimal.HackerMod.Patches
             if (target == null)
                 Plugin.LogSource?.LogError(
                     "[HackerMod] Could not locate GetActionsClass.smethod_* with a KeycardDoor parameter — patch will not apply.");
-            else
-                Plugin.LogSource?.LogInfo(
-                    $"[HackerMod] KeycardDoor dispatcher resolved to GetActionsClass.{target.Name}");
 
             return target;
         }

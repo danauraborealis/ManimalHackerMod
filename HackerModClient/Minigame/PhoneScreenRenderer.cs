@@ -124,8 +124,6 @@ namespace Manimal.HackerMod.Minigame
             {
                 var (w, h) = ComputeRTDimensions(screenRenderer, canvasRotation);
                 _texWidth = w; _texHeight = h;
-                Plugin.LogSource?.LogInfo(
-                    $"[HackerMod] PhoneScreenRenderer auto-sized RT: {_texWidth}×{_texHeight} (rotation {canvasRotation:0}°)");
             }
 
             _font = FindUsableFont();
